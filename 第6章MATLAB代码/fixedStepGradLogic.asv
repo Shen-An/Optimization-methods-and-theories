@@ -1,0 +1,49 @@
+function [x_op,Loss]=fixedStepGradLogic(X,y,alpha)
+%%这个函数的功能是用固定步长梯度下降法估计逻辑回归模型的参数
+%%输入参数: X--解释变量的样本数据，每一列代表一个样本
+%%         y--被解释变量的样本数据，为一维行向量，取0或1，与X中的数据一一对应
+%%         alpha--步长
+%%输出参数：x_op--模型参数的估计值，Loss损失函数f的值
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+[n,N]=size(X);               %%算出样本数据的维数和样本的个数
+X=[ones(1,N);X];             %%添加一行元素1放在矩阵X的最上面一行
+y=y';                        %%将y转置成列向量
+ep=1e-04;                    %%误差上界epsilon
+
+theta=zeros(n+1,1);          %%初始化
+
+grf=X*(sigm(X'*theta)-y);    %%计算f的梯度向量
+
+grfn=grf'*grf;               %%计算梯度范数的平方
+
+while grfn>ep
+    d=-grf;
+    theta=theta+alpha*d;
+    grf=X*(sigm(X'*theta)-y);
+    grfn=grf'*grf;
+end
+
+x_op=theta;
+Loss=0;
+for i=1:N
+    Loss=Loss+log
+
+
+
+end
+
+%%%%%%%%%下面是Sigmoid函数的定义
+function v=sigm(u)
+[l1,l2]=size(u);
+v=zeros(l1,l2);
+for i1=1:l1
+    for i2=1:l2
+        v(i1,i2)=1/(1+exp(-u(i1,i2)));
+    end
+end
+
+end
+
+
+
+

@@ -22,14 +22,13 @@ fprintf('开始运行: 共轭梯度法...\n');
 [theta_cg, loss_cg, time_cg, loss_hist_cg] = exactLSConjugateGradLogic(X, y);
 fprintf('共轭梯度 Loss: %.4f, 耗时: %.4f 秒\n\n', loss_cg, time_cg);
 
-%% 5. 结果可视化：Loss 收敛曲线
-figure('Name', 'Loss Convergence', 'NumberTitle', 'off');
+%% 5. 结果可视化：Loss 收敛曲线 (Log Scale)
+figure('Name', 'Loss Convergence (Log Scale)', 'NumberTitle', 'off');
 
 % 使用对数-对数坐标 (loglog) 或者 半对数X坐标 (semilogx) 
 % 因为共轭梯度迭代次数极少，而固定步长迭代次数极多，线性坐标会导致前者被压缩在左边。
 % 这里我们使用 X 轴对数坐标来拉伸低迭代次数区域的显示。
 
-subplot(2,1,1);
 % 为了在对数轴上显示 0 (初始点)，我们将 x 轴数据 + 1
 semilogx(1:length(loss_hist_fix), loss_hist_fix, 'r-', 'LineWidth', 1.5, 'DisplayName', 'Fixed Step');
 hold on;
@@ -44,8 +43,14 @@ legend('show');
 grid on;
 axis tight;
 
+% 保存第一张图片
+saveas(gcf, 'Loss_Convergence_Log.png');
+fprintf('Loss收敛曲线(对数坐标)已保存为 Loss_Convergence_Log.png\n');
+
+%% 5.1 结果可视化：前20次迭代 (Linear Scale)
+figure('Name', 'Early Iterations Detail', 'NumberTitle', 'off');
+
 % 再画一个局部放大图或者线性图，对比前 20 次迭代（如果算法都至少跑了这么多）
-subplot(2,1,2);
 max_iter_zoom = min(20, max([length(loss_hist_fix), length(loss_hist_els), length(loss_hist_cg)]));
 plot(0:max_iter_zoom-1, loss_hist_fix(1:max_iter_zoom), 'r-', 'LineWidth', 1.5, 'DisplayName', 'Fixed Step');
 hold on;
@@ -66,9 +71,9 @@ xlabel('Iteration');
 ylabel('Loss');
 grid on;
 
-% 保存图片
-saveas(gcf, 'Loss_Convergence.png');
-fprintf('Loss收敛曲线已保存为 Loss_Convergence.png\n');
+% 保存第二张图片
+saveas(gcf, 'Loss_Convergence_Linear.png');
+fprintf('Loss收敛曲线(早期迭代)已保存为 Loss_Convergence_Linear.png\n');
 
 %% 6. 结果可视化：分类决策边界 (Decision Boundary)
 figure('Name', 'Decision Boundary', 'NumberTitle', 'off');
